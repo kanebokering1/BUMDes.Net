@@ -29,6 +29,11 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            
+            // Update last login
+            $user = Auth::user();
+            $user->last_login_at = now();
+            $user->save();
 
             return redirect()->intended('dashboard');
         }

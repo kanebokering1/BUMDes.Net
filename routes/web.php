@@ -14,7 +14,18 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // Protected Routes (require authentication)
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
+    
+    // Resource Routes
+    Route::resource('pelanggan', \App\Http\Controllers\PelangganController::class);
+    Route::resource('paket', \App\Http\Controllers\PaketController::class);
+    Route::resource('langganan', \App\Http\Controllers\LanggananController::class);
+    Route::resource('tagihan', \App\Http\Controllers\TagihanController::class);
+    Route::resource('pembayaran', \App\Http\Controllers\PembayaranController::class);
+    Route::resource('users', \App\Http\Controllers\UserController::class);
+    
+    // Laporan Routes
+    Route::prefix('laporan')->name('laporan.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\LaporanController::class, 'index'])->name('index');
+    });
 });
