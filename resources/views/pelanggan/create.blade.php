@@ -56,7 +56,7 @@
             <!-- Akun (Username) -->
             <div>
                 <label for="akun" class="block text-sm font-medium text-gray-700 mb-2">
-                    Akun (Username) <span class="text-red-500">*</span>
+                    Username PPPoE <span class="text-red-500">*</span>
                 </label>
                 <input type="text" name="akun" id="akun" value="{{ old('akun') }}" required
                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('akun') border-red-500 @enderror">
@@ -68,7 +68,7 @@
             <!-- Password -->
             <div>
                 <label for="password" class="block text-sm font-medium text-gray-700 mb-2">
-                    Password WiFi
+                    Password PPPoE
                 </label>
                 <input type="text" name="password" id="password" value="{{ old('password') }}"
                        class="w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 @error('password') border-red-500 @enderror"

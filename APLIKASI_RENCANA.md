@@ -32,40 +32,54 @@
 - Statistik penggunaan paket
 
 ### 5. **Langganan (Subscription Management)**
-- ✅ Buat langganan baru
-- Aktivasi langganan
-- Suspend/Resume langganan
-- Expire langganan
+- ✅ CRUD Langganan (Lengkap)
+- ✅ Aktivasi langganan
+- ✅ Suspend/Resume langganan
+- ✅ Detail langganan (paket, tanggal mulai/berakhir)
+- ✅ Riwayat tagihan per langganan
+- Expire langganan (auto)
 - Perpanjang langganan
-- Riwayat perubahan status
-- Detail langganan (paket, tanggal mulai/berakhir)
 
 ### 6. **Tagihan (Invoice Management)**
-- Generate tagihan otomatis (bulanan)
-- Generate tagihan manual
-- Lihat daftar tagihan (semua/belum bayar/lunas/kadaluarsa)
-- Filter tagihan (periode, status, pelanggan)
-- Detail tagihan dengan denda
-- Export tagihan (PDF/Excel)
+- ✅ CRUD Tagihan (Lengkap)
+- ✅ Generate tagihan manual
+- ✅ Lihat daftar tagihan dengan filter (periode, status, pelanggan)
+- ✅ Detail tagihan dengan denda
+- ✅ Auto-generate periode_label
+- ✅ Riwayat pembayaran per tagihan
+- Generate tagihan otomatis (bulanan) - TODO
+- Export tagihan (PDF/Excel) - TODO
 
 ### 7. **Pembayaran (Payment Management)**
-- Input pembayaran baru
-- Upload bukti transfer
-- Verifikasi pembayaran (pending → verified/rejected)
-- Metode pembayaran (tunai, transfer, e-wallet, QRIS, virtual account)
-- Riwayat pembayaran
-- Export laporan pembayaran
+- ✅ CRUD Pembayaran (Lengkap)
+- ✅ Input pembayaran baru
+- ✅ Upload bukti transfer
+- ✅ Verifikasi pembayaran (pending → verified/rejected)
+- ✅ Metode pembayaran (tunai, transfer, e-wallet, QRIS, virtual account)
+- ✅ Auto-generate no_referensi
+- ✅ Auto-update status tagihan setelah verifikasi
+- ✅ Riwayat pembayaran
+- Export laporan pembayaran - TODO
 
 ### 8. **User Management (Staff Management)**
-- ✅ CRUD Staff BUMDes
-- Atur jabatan/role (admin, keuangan, operasional, customer_service, manajer)
-- Aktif/nonaktif staff
-- Upload foto profil
-- Riwayat login staff
-- Ubah password
+- ✅ CRUD Staff BUMDes (Lengkap)
+- ✅ Atur jabatan/role (admin, keuangan, operasional, customer_service, manajer)
+- ✅ Aktif/nonaktif staff
+- ✅ Upload foto profil
+- ✅ Lihat last login staff
+- ✅ Ubah password (optional)
+- ✅ Statistik aktivitas user
+- ✅ Prevent delete own account
 
 ### 9. **Laporan (Reports)**
-- Laporan Keuangan (bulanan, tahunan, custom periode)
+- ✅ CRUD Laporan (Lengkap)
+- ✅ Laporan Keuangan (bulanan, tahunan, custom periode)
+- ✅ Generate laporan keuangan dengan statistik lengkap
+- ✅ Laporan Pelanggan dengan statistik
+- ✅ Filter berdasarkan periode (harian, mingguan, bulanan, tahunan, custom)
+- ✅ Detail laporan dengan statistik lengkap
+- Export PDF/Excel - TODO
+- Grafik visualisasi data - TODO
 - Laporan Pelanggan (aktif, baru, churn)
 - Laporan Pembayaran
 - Laporan Tagihan

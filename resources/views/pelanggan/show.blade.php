@@ -61,8 +61,8 @@
                     <p class="mt-1 text-sm text-gray-900 font-medium">{{ $pelanggan->nama }}</p>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-500">Akun (Username)</label>
-                    <p class="mt-1 text-sm text-gray-900 font-medium">{{ $pelanggan->akun }}</p>
+                    <label class="block text-sm font-medium text-gray-500">Tanggal Daftar</label>
+                    <p class="mt-1 text-sm text-gray-900">{{ $pelanggan->tanggal_daftar->format('d F Y') }}</p>
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-500">No. HP</label>
@@ -77,11 +77,11 @@
                     <p class="mt-1 text-sm text-gray-900">{{ $pelanggan->alamat ?? '-' }}</p>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-500">Tanggal Daftar</label>
-                    <p class="mt-1 text-sm text-gray-900">{{ $pelanggan->tanggal_daftar->format('d F Y') }}</p>
+                    <label class="block text-sm font-medium text-gray-500">Username PPPoE</label>
+                    <p class="mt-1 text-sm text-gray-900 font-medium">{{ $pelanggan->akun }}</p>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-500">Password WiFi</label>
+                    <label class="block text-sm font-medium text-gray-500">Password PPPoE</label>
                     <p class="mt-1 text-sm text-gray-900 font-mono">{{ $pelanggan->password }}</p>
                 </div>
             </div>
