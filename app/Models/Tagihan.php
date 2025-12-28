@@ -35,7 +35,6 @@ class Tagihan extends Model
             'bulan' => 'integer',
             'jumlah_tagihan' => 'decimal:2',
             'denda' => 'decimal:2',
-            'total_tagihan' => 'decimal:2',
             'tanggal_tagihan' => 'date',
             'tanggal_jatuh_tempo' => 'date',
             'status_pembayaran' => 'string',
@@ -69,11 +68,20 @@ class Tagihan extends Model
     }
 
     /**
-     * Calculate total pembayaran
+     * Get total tagihan (jumlah + denda)
+     * Note: total_tagihan is a virtual column in database, but we provide accessor as fallback
+     */
+    public function getTotalTagihanAttribute(): float
+    {
+        return (float) $this->jumlah_tagihan + (float) $this->denda;
+    }
+
+    /**
+     * Calculate total pembayaran yang sudah diverifikasi
      */
     public function getTotalPembayaranAttribute(): float
     {
-        return $this->pembayaran()->where('status_verifikasi', 'verified')->sum('jumlah_bayar');
+        return (float) $this->pembayaran()->where('status_verifikasi', 'verified')->sum('jumlah_bayar');
     }
 
     /**
@@ -92,4 +100,3 @@ class Tagihan extends Model
         return $this->tanggal_jatuh_tempo < now() && !$this->isLunas();
     }
 }
-

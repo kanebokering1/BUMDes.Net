@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
 // Authentication Routes
@@ -18,6 +18,7 @@ Route::middleware('auth')->group(function () {
     
     // Resource Routes
     Route::resource('pelanggan', \App\Http\Controllers\PelangganController::class);
+    Route::post('pelanggan/{pelanggan}/verify', [\App\Http\Controllers\PelangganController::class, 'verify'])->name('pelanggan.verify');
     Route::resource('paket', \App\Http\Controllers\PaketController::class);
     Route::resource('langganan', \App\Http\Controllers\LanggananController::class);
     Route::resource('tagihan', \App\Http\Controllers\TagihanController::class);

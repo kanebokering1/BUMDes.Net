@@ -215,7 +215,7 @@
                                 <div class="text-sm font-medium text-gray-900">{{ $pembayaran->tagihan->langganan->pelanggan->nama }}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-500">{{ $pembayaran->tagihan->periode_label }}</div>
+                                <div class="text-sm text-gray-500">{{ $pembayaran->tagihan->periode_label ?? date('M Y', strtotime($pembayaran->tagihan->tanggal_tagihan)) }}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <div class="text-sm font-medium text-gray-900">Rp {{ number_format($pembayaran->jumlah_bayar, 0, ',', '.') }}</div>
